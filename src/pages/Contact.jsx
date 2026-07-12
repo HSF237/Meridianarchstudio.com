@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
+import SplitText from '../components/SplitText.jsx'
 import { contact, faqItems } from '../data/siteContent.js'
 
 export default function Contact() {
@@ -8,9 +9,11 @@ export default function Contact() {
   const location = useLocation()
   const sent = location.pathname === '/contact/confirmed'
   const [openFaq, setOpenFaq] = useState(null)
+  const [submitting, setSubmitting] = useState(false)
 
   function handleSubmit(e) {
     e.preventDefault()
+    if (submitting) return
     const fd = new FormData(e.target)
     const name = fd.get('name')?.toString().trim() || ''
     const email = fd.get('email')?.toString().trim() || ''
@@ -32,7 +35,11 @@ export default function Contact() {
 
     const url = `https://wa.me/${contact.phoneWhatsapp}?text=${encodeURIComponent(text)}`
     window.open(url, '_blank', 'noopener,noreferrer')
-    navigate('/contact/confirmed')
+    setSubmitting(true)
+    setTimeout(() => {
+      navigate('/contact/confirmed')
+      setSubmitting(false)
+    }, 450)
   }
 
   return (
@@ -40,7 +47,7 @@ export default function Contact() {
       <header className="page-hero">
         <div className="wrap">
           <p className="eyebrow">Contact</p>
-          <h1 className="headline">Get in touch.</h1>
+          <SplitText as="h1" className="headline" text="Get in touch." />
           <p className="lede">
             Tell us about your site, budget band, and timeline. We typically reply within two business days — or message
             us on WhatsApp for a faster hello.
@@ -56,7 +63,7 @@ export default function Contact() {
                 <div className="contact-confirm" role="status">
                   <div className="contact-confirm__icon" aria-hidden="true">
                     <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                      <path d="M20 6L9 17l-5-5" />
+                      <path className="contact-confirm__check" d="M20 6L9 17l-5-5" />
                     </svg>
                   </div>
                   <h2>Message sent</h2>
@@ -113,8 +120,9 @@ export default function Contact() {
                       <label htmlFor="message">Message</label>
                       <textarea id="message" name="message" placeholder="Your message…" required />
                     </div>
-                    <button type="submit" className="btn btn--primary">
-                      Send via WhatsApp
+                    <button type="submit" className="btn btn--primary" disabled={submitting}>
+                      {submitting ? <span className="btn__spinner" aria-hidden="true" /> : null}
+                      {submitting ? 'Opening WhatsApp…' : 'Send via WhatsApp'}
                     </button>
                   </form>
                 </>

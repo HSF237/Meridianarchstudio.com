@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import { NavLink, Link, useLocation } from 'react-router-dom'
+import Magnetic from './Magnetic.jsx'
 
 const nav = [
   { to: '/', label: 'Home' },
@@ -68,9 +69,11 @@ export default function Header() {
               {label}
             </NavLink>
           ))}
-          <Link to="/contact" className="btn btn--primary site-nav__cta">
-            Book a consultation
-          </Link>
+          <Magnetic>
+            <Link to="/contact" className="btn btn--primary site-nav__cta">
+              Book a consultation
+            </Link>
+          </Magnetic>
         </nav>
       </div>
     </header>

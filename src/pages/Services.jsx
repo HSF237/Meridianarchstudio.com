@@ -1,4 +1,5 @@
 import Reveal from '../components/Reveal.jsx'
+import SplitText from '../components/SplitText.jsx'
 import { servicesFull, processSteps } from '../data/siteContent.js'
 
 export default function Services() {
@@ -7,7 +8,11 @@ export default function Services() {
       <header className="page-hero">
         <div className="wrap">
           <p className="eyebrow">Services</p>
-          <h1 className="headline">Transforming visions into architectural excellence.</h1>
+          <SplitText
+            as="h1"
+            className="headline"
+            text="Transforming visions into architectural excellence."
+          />
           <p className="lede">
             From creative design and interiors to 3D visualization, project management, site planning, and renovation —
             one studio, one coherent thread of quality.

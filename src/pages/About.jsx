@@ -1,5 +1,8 @@
 import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
+import CountUp from '../components/CountUp.jsx'
+import SplitText from '../components/SplitText.jsx'
+import { useParallax } from '../hooks/useParallax.js'
 import { aboutPhilosophy, team, timeline, values } from '../data/siteContent.js'
 
 const heroImg =
@@ -30,29 +33,34 @@ const VALUE_ICONS = [
 
 export default function About() {
   const principal = team[0]
+  const heroParallax = useParallax()
 
   return (
     <>
       <section className="about-hero" aria-label="About Meridian Arch Studio">
-        <div className="about-hero__media">
+        <div className="about-hero__media" ref={heroParallax}>
           <img src={heroImg} alt="" width={1800} height={1000} fetchPriority="high" />
         </div>
         <div className="about-hero__overlay" />
         <div className="about-hero__grain" aria-hidden="true" />
         <div className="about-hero__content wrap">
           <p className="about-hero__eyebrow">Meridian Arch Studio</p>
-          <h1 className="about-hero__title">Architecture rooted in place. Designed for people.</h1>
+          <SplitText
+            as="h1"
+            className="about-hero__title"
+            text="Architecture rooted in place. Designed for people."
+          />
           <p className="about-hero__lede">
             From Payyannur to projects across South India — we combine Kerala’s craft sensibility with disciplined
             planning, visualization, and site delivery.
           </p>
           <ul className="about-hero__stats">
             <li>
-              <strong>15+</strong>
+              <strong><CountUp value="15+" /></strong>
               <span>Years of practice</span>
             </li>
             <li>
-              <strong>120+</strong>
+              <strong><CountUp value="120+" /></strong>
               <span>Completed works</span>
             </li>
             <li>

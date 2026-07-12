@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import Reveal from '../components/Reveal.jsx'
 import ProjectVideo from '../components/ProjectVideo.jsx'
 import CinematicVideo from '../components/CinematicVideo.jsx'
+import SplitText from '../components/SplitText.jsx'
 import { categories, projectsWithVideo, BAYT_MARYAM_VIDEO } from '../data/projects.js'
 import { useProjects } from '../hooks/useProjects.js'
 
@@ -25,7 +26,7 @@ export default function Projects() {
         <div className="page-hero__overlay" />
         <div className="wrap relative z-high">
           <p className="eyebrow">Portfolio</p>
-          <h1 className="headline">Projects &amp; walkthroughs.</h1>
+          <SplitText as="h1" className="headline" text="Projects & walkthroughs." />
           <p className="lede">
             Explore films for select commissions, then browse the full gallery. Every frame is tuned for climate,
             culture, and how you actually live or work in the space.
@@ -76,7 +77,7 @@ export default function Projects() {
           <div className="project-grid">
             {list.map((p, i) => (
               <Reveal key={p.id} delay={i * 35}>
-                <article className="project-card">
+                <article className="project-card" data-cursor-text={p.category || ''}>
                   <div className="project-card__img">
                     {p.spotlight ? (
                       <span className="project-card__spotlight">Featured</span>

@@ -2,7 +2,11 @@ import { Link } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import Marquee from '../components/Marquee.jsx'
 import CinematicVideo from '../components/CinematicVideo.jsx'
+import Magnetic from '../components/Magnetic.jsx'
+import CountUp from '../components/CountUp.jsx'
+import SplitText from '../components/SplitText.jsx'
 import { useProjects } from '../hooks/useProjects.js'
+import { useParallax } from '../hooks/useParallax.js'
 import {
   homeHero,
   welcome,
@@ -21,34 +25,40 @@ const introImg =
 export default function Home() {
   const { projects, featuredProjects: featured, loading } = useProjects()
   const spotlight = projects.find((p) => p.spotlight) || featured[0] || projects[0]
+  const heroParallax = useParallax()
+  const spotlightParallax = useParallax(0.06, 24)
 
   return (
     <>
       <section className="home-hero" aria-label="Introduction">
-        <div className="home-hero__media">
+        <div className="home-hero__media" ref={heroParallax}>
           <img src={heroImg} alt="" width={1600} height={900} fetchPriority="high" />
         </div>
         <div className="home-hero__overlay" />
         <div className="home-hero__grain" aria-hidden="true" />
         <div className="home-hero__content">
           <p className="home-hero__eyebrow">{homeHero.eyebrow}</p>
-          <h1 className="home-hero__title">{homeHero.title}</h1>
+          <SplitText as="h1" className="home-hero__title" text={homeHero.title} />
           <p className="home-hero__subtitle">{homeHero.subtitle}</p>
           <div className="home-hero__actions">
-            <Link className="btn btn--primary" to="/projects">
-              Explore projects
-            </Link>
-            <Link className="btn btn--ghost" to="/contact">
-              Book a consultation
-            </Link>
+            <Magnetic>
+              <Link className="btn btn--primary" to="/projects">
+                Explore projects
+              </Link>
+            </Magnetic>
+            <Magnetic>
+              <Link className="btn btn--ghost" to="/contact">
+                Book a consultation
+              </Link>
+            </Magnetic>
           </div>
           <div className="home-hero__meta">
             <div className="home-hero__stat">
-              <strong>15+</strong>
+              <strong><CountUp value="15+" /></strong>
               <span>Years of practice</span>
             </div>
             <div className="home-hero__stat">
-              <strong>120+</strong>
+              <strong><CountUp value="120+" /></strong>
               <span>Projects delivered</span>
             </div>
             <div className="home-hero__stat">
@@ -59,7 +69,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Marquee items={marqueeItems} />
+      <Marquee items={marqueeItems} layered />
 
       <section className="section">
         <div className="wrap intro-split">
@@ -86,7 +96,7 @@ export default function Home() {
 
       {spotlight && (
         <section className="spotlight" aria-labelledby="spotlight-title">
-          <div className="spotlight__media">
+          <div className="spotlight__media" ref={spotlightParallax}>
             {spotlight.video ? (
               <CinematicVideo
                 src={spotlight.video}
@@ -100,9 +110,7 @@ export default function Home() {
           <div className="spotlight__overlay" />
           <div className="spotlight__content">
             <p className="spotlight__label">Featured project</p>
-            <h2 id="spotlight-title" className="spotlight__title">
-              {spotlight.title}
-            </h2>
+            <SplitText as="h2" id="spotlight-title" className="spotlight__title" text={spotlight.title} />
             <p className="spotlight__text">{spotlight.blurb}</p>
             <Link className="btn btn--primary" to="/projects">
               View portfolio
@@ -206,9 +214,11 @@ export default function Home() {
                 drawings.
               </p>
               <div className="btn-wrap">
-                <Link className="btn btn--primary" to="/contact">
-                  Get in touch
-                </Link>
+                <Magnetic>
+                  <Link className="btn btn--primary" to="/contact">
+                    Get in touch
+                  </Link>
+                </Magnetic>
               </div>
             </div>
           </Reveal>
