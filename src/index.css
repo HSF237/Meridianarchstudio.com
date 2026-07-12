@@ -333,6 +333,16 @@ a:hover {
   box-shadow: 0 16px 40px rgba(201, 162, 39, 0.4);
 }
 
+.btn--secondary {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.btn--secondary:hover {
+  background: var(--paper);
+}
+
 .btn--ghost {
   background: transparent;
   color: var(--cream);
@@ -1224,6 +1234,40 @@ a:hover {
   margin-top: 16px;
   font-size: 0.95rem;
   font-weight: 600;
+  color: var(--gold-deep);
+}
+
+.contact-confirm {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 20px 0;
+  text-align: left;
+}
+
+.contact-confirm__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-deep) 100%);
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.contact-confirm h2 {
+  margin: 0 0 8px;
+}
+
+.contact-confirm p {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+.contact-confirm a {
   color: var(--gold-deep);
 }
 

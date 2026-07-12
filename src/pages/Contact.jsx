@@ -1,9 +1,12 @@
 import { useState } from 'react'
+import { useNavigate, useLocation } from 'react-router-dom'
 import Reveal from '../components/Reveal.jsx'
 import { contact, faqItems } from '../data/siteContent.js'
 
 export default function Contact() {
-  const [sent, setSent] = useState(false)
+  const navigate = useNavigate()
+  const location = useLocation()
+  const sent = location.pathname === '/contact/confirmed'
   const [openFaq, setOpenFaq] = useState(null)
 
   function handleSubmit(e) {
@@ -29,7 +32,7 @@ export default function Contact() {
 
     const url = `https://wa.me/${contact.phoneWhatsapp}?text=${encodeURIComponent(text)}`
     window.open(url, '_blank', 'noopener,noreferrer')
-    setSent(true)
+    navigate('/contact/confirmed')
   }
 
   return (
@@ -49,58 +52,73 @@ export default function Contact() {
         <div className="wrap contact-layout">
           <Reveal>
             <div className="contact-card">
-              <h2>Send a message</h2>
-              <p>We’ll open WhatsApp with your details so you can send in one tap.</p>
-              <form className="form-grid" onSubmit={handleSubmit}>
-                <div className="form-row">
-                  <label htmlFor="name">Name</label>
-                  <input id="name" name="name" type="text" autoComplete="name" placeholder="Your full name" required />
-                </div>
-                <div className="form-row">
-                  <label htmlFor="email">Email</label>
-                  <input
-                    id="email"
-                    name="email"
-                    type="email"
-                    autoComplete="email"
-                    placeholder="your@email.com"
-                    required
-                  />
-                </div>
-                <div className="form-row">
-                  <label htmlFor="phone">Phone (WhatsApp)</label>
-                  <input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    autoComplete="tel"
-                    placeholder="+91 98958 76084"
-                    required
-                  />
-                </div>
-                <div className="form-row">
-                  <label htmlFor="subject">Subject</label>
-                  <input
-                    id="subject"
-                    name="subject"
-                    type="text"
-                    placeholder="How can we help you?"
-                    required
-                  />
-                </div>
-                <div className="form-row">
-                  <label htmlFor="message">Message</label>
-                  <textarea id="message" name="message" placeholder="Your message…" required />
-                </div>
-                <button type="submit" className="btn btn--primary">
-                  Send via WhatsApp
-                </button>
-                {sent && (
-                  <p className="form-status" role="status">
-                    WhatsApp should open with your message. If it didn’t, call {contact.phoneDisplay}.
+              {sent ? (
+                <div className="contact-confirm" role="status">
+                  <div className="contact-confirm__icon" aria-hidden="true">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M20 6L9 17l-5-5" />
+                    </svg>
+                  </div>
+                  <h2>Message sent</h2>
+                  <p>
+                    Your message opened in WhatsApp — send it there to reach us. If it didn’t open, call{' '}
+                    {contact.phoneDisplay} or email <a href={`mailto:${contact.email}`}>{contact.email}</a>.
                   </p>
-                )}
-              </form>
+                  <button type="button" className="btn btn--secondary" onClick={() => navigate('/contact')}>
+                    Send another message
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <h2>Send a message</h2>
+                  <p>We’ll open WhatsApp with your details so you can send in one tap.</p>
+                  <form className="form-grid" onSubmit={handleSubmit}>
+                    <div className="form-row">
+                      <label htmlFor="name">Name</label>
+                      <input id="name" name="name" type="text" autoComplete="name" placeholder="Your full name" required />
+                    </div>
+                    <div className="form-row">
+                      <label htmlFor="email">Email</label>
+                      <input
+                        id="email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="your@email.com"
+                        required
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label htmlFor="phone">Phone (WhatsApp)</label>
+                      <input
+                        id="phone"
+                        name="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="+91 98958 76084"
+                        required
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label htmlFor="subject">Subject</label>
+                      <input
+                        id="subject"
+                        name="subject"
+                        type="text"
+                        placeholder="How can we help you?"
+                        required
+                      />
+                    </div>
+                    <div className="form-row">
+                      <label htmlFor="message">Message</label>
+                      <textarea id="message" name="message" placeholder="Your message…" required />
+                    </div>
+                    <button type="submit" className="btn btn--primary">
+                      Send via WhatsApp
+                    </button>
+                  </form>
+                </>
+              )}
             </div>
           </Reveal>
 
