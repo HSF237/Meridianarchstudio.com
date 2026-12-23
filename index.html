@@ -17,7 +17,7 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" href="fonts/anek-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/house/real.webp" as="image" fetchpriority="high">
+<link rel="preload" href="img/house/plan-s.webp" as="image" media="(max-width:860px)" fetchpriority="high"><link rel="preload" href="img/house/plan.webp" as="image" media="(min-width:861px)" fetchpriority="high"><link rel="preload" href="img/house/real-s.webp" as="image" media="(max-width:860px)" fetchpriority="high"><link rel="preload" href="img/house/real.webp" as="image" media="(min-width:861px)" fetchpriority="high">
 <link rel="stylesheet" href="css/style.css">
 <script>document.documentElement.className='js'</script>
 <script type="speculationrules">{"prefetch":[{"where":{"href_matches":"/*"},"eagerness":"moderate"}]}</script>
@@ -40,10 +40,10 @@
       <div class="say say-0"><h1>From line<br>to home</h1></div>
       <p class="say">It starts<br>with a line.</p><p class="say">Then the<br>hard part.</p><p class="say">Then the<br>details.</p><p class="say">Then you<br>come home.</p>
     </div>
-    <div class="win" id="w-plan"><div class="inner"><div class="box g-plan"><img src="img/house/plan.webp" width="1536" height="1024" alt="" decoding="async" fetchpriority="high"></div></div></div>
-    <div class="win" id="w-build"><div class="inner"><div class="box g-build"><img src="img/house/build.webp" width="1536" height="1024" alt="" decoding="async" loading="lazy"></div></div></div>
-    <div class="win" id="w-real"><div class="inner"><div class="box g-real"><img src="img/house/real.webp" width="1536" height="1024" alt="" decoding="async" fetchpriority="high"></div></div></div>
-    <div class="win" id="w-evening"><div class="inner"><div class="box g-evening"><img src="img/house/evening.webp" width="1536" height="1024" alt="" decoding="async" loading="lazy"></div></div></div>
+    <div class="win" id="w-plan"><div class="inner"><div class="box g-plan"><picture><source media="(max-width:860px)" srcset="img/house/plan-s.webp"><img src="img/house/plan.webp" width="1536" height="1024" alt="" decoding="async" fetchpriority="high"></picture></div></div></div>
+    <div class="win" id="w-build"><div class="inner"><div class="box g-build"><picture><source media="(max-width:860px)" srcset="img/house/build-s.webp"><img src="img/house/build.webp" width="1536" height="1024" alt="" decoding="async" loading="lazy"></picture></div></div></div>
+    <div class="win" id="w-real"><div class="inner"><div class="box g-real"><picture><source media="(max-width:860px)" srcset="img/house/real-s.webp"><img src="img/house/real.webp" width="1536" height="1024" alt="" decoding="async" fetchpriority="high"></picture></div></div></div>
+    <div class="win" id="w-evening"><div class="inner"><div class="box g-evening"><picture><source media="(max-width:860px)" srcset="img/house/evening-s.webp"><img src="img/house/evening.webp" width="1536" height="1024" alt="" decoding="async" loading="lazy"></picture></div></div></div>
     <div class="line" aria-hidden="true"></div>
     <div class="grip" role="slider" tabindex="0" aria-label="Slide between the plan and the finished house" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 16l-8 8 8 8M30 16l8 8-8 8"/></svg></div>
     <div class="lead"><p><span>We design and build homes</span><span>Homes</span> and commercial buildings in Kannur and Kasaragod.</p><a class="btn btn-ink" href="projects.html">See our projects</a></div>
