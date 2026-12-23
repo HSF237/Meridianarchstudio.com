@@ -12,10 +12,26 @@ Plain HTML, CSS and JavaScript. Nothing to install or build.
 | WhatsApp number, phone, email, map link | top of `js/data.js` |
 | Photos in each project group | `projects` and `villas` in `js/data.js` |
 | A plot is sold | change its `status` to `"sold"` in `js/data.js` |
-| Text on the page | `index.html` |
+| Text on a page | that page's file (see below) |
 | Colours and sizes | `css/style.css` |
 
-If you change the phone number or email, also change it in `index.html`, so Google sees the same one.
+If you change the phone number or email, also find and replace it in every `.html` file, because it is in each footer.
+
+## The pages
+
+| Address | File |
+|---|---|
+| / | `index.html` |
+| /projects | `projects.html` (Ongoing / Completed projects, and Villa Projects) |
+| /gallery | `gallery.html` (every photo of Mafaz, room by room) |
+| /services | `services.html` |
+| /plots | `plots.html` (Plots for Sale) |
+| /process | `process.html` (How we work, and common questions) |
+| /studio | `studio.html` |
+| /contact | `contact.html` |
+| wrong address | `404.html` |
+
+The menu and footer are repeated in every page. If you add a page, add its link in each file.
 
 ## Adding a photo
 

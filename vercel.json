@@ -5,14 +5,37 @@
   "buildCommand": "",
   "outputDirectory": ".",
   "redirects": [
-    { "source": "/projects", "destination": "/#projects", "permanent": false },
-    { "source": "/about", "destination": "/#studio", "permanent": false },
-    { "source": "/services", "destination": "/#process", "permanent": false },
-    { "source": "/contact", "destination": "/#contact", "permanent": false },
-    { "source": "/contact/confirmed", "destination": "/#contact", "permanent": false },
-    { "source": "/staff", "destination": "/", "permanent": false }
+    {
+      "source": "/about",
+      "destination": "/studio",
+      "permanent": false
+    },
+    {
+      "source": "/mafaz",
+      "destination": "/gallery",
+      "permanent": false
+    },
+    {
+      "source": "/contact/confirmed",
+      "destination": "/contact",
+      "permanent": false
+    },
+    {
+      "source": "/staff",
+      "destination": "/",
+      "permanent": false
+    }
   ],
   "headers": [
-    { "source": "/(img|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
-  ]
+    {
+      "source": "/(img|fonts)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=2592000"
+        }
+      ]
+    }
+  ],
+  "cleanUrls": true
 }
