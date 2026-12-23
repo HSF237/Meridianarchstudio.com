@@ -223,6 +223,9 @@ body.locked{overflow:hidden}
   .plot:not(.on):hover .topf{fill:var(--sand)}
 }
 
+@media (min-width:861px) and (max-width:1430px){
+  .line{top:var(--head)}
+}
 @media (max-width:1080px){
   .top-wa{display:none}
 }
