@@ -1,5 +1,18 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": ".",
+  "redirects": [
+    { "source": "/projects", "destination": "/#projects", "permanent": false },
+    { "source": "/about", "destination": "/#studio", "permanent": false },
+    { "source": "/services", "destination": "/#process", "permanent": false },
+    { "source": "/contact", "destination": "/#contact", "permanent": false },
+    { "source": "/contact/confirmed", "destination": "/#contact", "permanent": false },
+    { "source": "/staff", "destination": "/", "permanent": false }
+  ],
+  "headers": [
+    { "source": "/(img|fonts)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=2592000" }] }
   ]
 }
