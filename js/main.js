@@ -76,7 +76,7 @@ if (story) {
     ring.style.opacity = (W < VH ? span(p, .04, .13) : 1) * (1 - span(p, .2, .3));
     sun.style.transform = c > 0 ? `translate3d(0,${mix(62, 0, span(p, .58, .84))}%,0)` : "none";
     night.style.opacity = n; eve.el.style.opacity = n; eve.el.style.visibility = n ? "visible" : "hidden";
-    top.classList.toggle("night", n > .5); note.style.opacity = 1;
+    top.classList.toggle("dusk", n > .5); note.style.opacity = 1;
     says.forEach((s, i) => { const v = show(ranges[i]); s.style.opacity = v; s.style.visibility = v ? "visible" : "hidden"; s.style.transform = calm ? "" : `translate3d(0,${(1 - v) * (p > ranges[i][1] + .02 ? -34 : 34)}px,0)`; s.style.color = i === 4 ? "#fff" : ""; });
     grip.setAttribute("aria-valuenow", Math.round(drag * 100));
     return p !== goal || (live && drag !== dragTo);

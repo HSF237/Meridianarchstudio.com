@@ -23,9 +23,11 @@ button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 .top{position:fixed;z-index:40;inset:0 0 auto;height:var(--head);display:flex;align-items:center;gap:clamp(18px,2.4vw,38px);padding-inline:var(--gut);transition:transform .35s cubic-bezier(.2,.7,.2,1),background .25s,color .25s}
 .top.solid{background:#fff;box-shadow:0 1px 0 #e6e6e6}
 .top.away{transform:translateY(-100%)}
-.top.night:not(.solid):not(.open){color:#fff}
+.top.dusk:not(.solid):not(.open){color:#fff}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-weight:800;line-height:1.02;font-size:17px;margin-right:auto}
-.brand img{width:auto;height:var(--head);aspect-ratio:1280/717}
+.brand img{width:auto;height:calc(var(--head) - 12px);aspect-ratio:1224/656}
+.brand .on-dark,.top.dusk:not(.solid):not(.open) .brand img{display:none}
+.top.dusk:not(.solid):not(.open) .brand .on-dark{display:block}
 .top nav{display:flex;gap:clamp(14px,1.7vw,40px)}
 .top nav a{white-space:nowrap;text-decoration:none;font-weight:600;padding:12px 0;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s}
 .top nav a[aria-current]{background-size:100% 2px}
@@ -186,7 +188,7 @@ dt{font-weight:700}
 /* contact */
 .contact{background:var(--red);color:#fff}
 .p-contact .contact-grid{padding-top:calc(var(--head) + clamp(50px,7vw,130px))}
-.p-contact .top:not(.solid):not(.open){color:#fff}.p-contact .top:not(.solid) nav a{background-image:linear-gradient(#fff,#fff)}.p-contact .top:not(.solid) .btn{background:var(--ink)}
+.p-contact .top{background:#fff}
 .contact-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(40px,6vw,110px);padding-block:clamp(80px,10vw,160px) 70px}
 .contact .giant{font-size:clamp(64px,9.4vw,220px);line-height:.86}
 .ways{margin-top:34px;font-size:clamp(19px,1.6vw,32px);font-weight:600}
@@ -392,7 +394,7 @@ body.locked{overflow:hidden}
   .top nav{position:fixed;inset:0 0 auto;height:100vh;height:100dvh;flex-direction:column;justify-content:center;gap:0;padding:70px var(--gut) 76px;background:#fff;color:var(--ink);visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
   .top nav a{font-size:min(11.5vw,8.2svh,64px);font-weight:800;font-stretch:108%;letter-spacing:-.03em;line-height:1;padding:1.1svh 0 .6svh;background-image:none}
   .top nav a[aria-current]{color:var(--red)}
-  .top.open,.p-contact .top.open{transform:none;background:none;box-shadow:none;color:var(--ink)}
+  .top.open{transform:none;background:none;box-shadow:none;color:var(--ink)}
   .top.open nav{visibility:visible;opacity:1}
   .top.open .brand{z-index:2}
   .opening .wrap,.end .wrap,.noon .wrap,.hands .wrap,.faq,.plan-sheet .wrap{grid-template-columns:minmax(0,1fr)}
