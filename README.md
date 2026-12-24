@@ -33,6 +33,12 @@ If you change the phone number or email, also find and replace it in every `.htm
 
 The menu and footer are repeated in every page. If you add a page, add its link in each file.
 
+## The moving logo
+
+`js/logo.js` holds both animations: the sunrise that plays once per visit, and the moving logo in the header.
+To switch the sunrise off, delete the short `sessionStorage.sunrise` script line in the head of each page.
+To see it again while testing, open the site in a new tab.
+
 ## Adding a photo
 
 1. Save it as `.webp` in `img/photos`, about 1600 px wide.

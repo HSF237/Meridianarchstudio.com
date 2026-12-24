@@ -28,6 +28,21 @@ button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
 .brand img{width:auto;height:calc(var(--head) - 12px);aspect-ratio:1224/656}
 .brand .on-dark,.top.dusk:not(.solid):not(.open) .brand img{display:none}
 .top.dusk:not(.solid):not(.open) .brand .on-dark{display:block}
+/* living logo: sun, house and clouds are separate layers, so moving them costs almost nothing */
+.mark{position:relative;flex:none;display:block;height:calc(var(--head) - 12px);aspect-ratio:1224/656}
+.mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.mark b{position:absolute;inset:-6% -20% 31.2%;overflow:hidden}
+.mark b svg{inset:auto;left:14.2857%;top:8.0214%;width:71.4286%;height:133.69%}
+.mark .pale,.top.dusk:not(.solid):not(.open) .mark .ink{display:none}.top.dusk:not(.solid):not(.open) .mark .pale{display:inline}
+.mark .glow{filter:url(#Lred)}.mark .glow use{opacity:0}
+.alive .m-c1{animation:drift 7s ease-in-out infinite alternate}.alive .m-c2{animation:drift 5.5s ease-in-out -2s infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(3%)}to{transform:translateX(-4%)}}
+.top.away .mark svg{animation-play-state:paused}
+/* the sunrise that plays once per visit */
+.intro body::before{content:"";position:fixed;inset:0;z-index:98;background:#24272c}
+.sunrise{position:fixed;inset:0;z-index:99;overflow:hidden;background:#24272c;touch-action:none;cursor:pointer;will-change:transform}
+.sunrise svg{position:absolute;overflow:visible}.sunrise svg *{transform-box:view-box}
+.sunrise .disc{position:absolute;border-radius:50%;background:#db0a0a;opacity:0}
 .top nav{display:flex;gap:clamp(14px,1.7vw,40px)}
 .top nav a{white-space:nowrap;text-decoration:none;font-weight:600;padding:12px 0;background:linear-gradient(var(--red),var(--red)) 0 calc(100% - 8px)/0 2px no-repeat;transition:background-size .3s}
 .top nav a[aria-current]{background-size:100% 2px}

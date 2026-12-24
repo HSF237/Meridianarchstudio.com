@@ -83,7 +83,7 @@ if (story) {
   } };
   watchers.push(me);
   // Start once the first two pictures are ready, so the line never uncovers an empty page.
-  Promise.race([Promise.all(["plan", "real"].map(n => $(`#w-${n} img`).decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => { live = true; wake(); });
+  Promise.race([Promise.all(["plan", "real"].map(n => $(`#w-${n} img`).decode().catch(() => {}))), new Promise(r => setTimeout(r, 2500))]).then(() => document.documentElement.classList.contains("intro") && new Promise(r => addEventListener("sunrise", r, { once: true }))).then(() => { live = true; wake(); });
   let sx = 0, sd = 0, on = false, id = null;
   stage.addEventListener("pointerdown", e => { if (p > .05 || e.target.closest("a") || e.button) return; id = e.pointerId; sx = e.clientX; sd = e.target.closest(".grip") ? drag : null; on = false; });
   stage.addEventListener("pointermove", e => { if (e.pointerId !== id) return; if (!on && Math.abs(e.clientX - sx) > 6) { on = true; stage.setPointerCapture(id); if (sd === null) sd = drag; } if (on) { touched = true; live = true; dragTo = clamp(sd + (e.clientX - sx) / W, .04, .96); wake(); } });
