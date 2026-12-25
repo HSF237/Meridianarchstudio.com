@@ -59,6 +59,8 @@
   };
   a(".disc", { opacity: [0, 1] }, 90, 2480, "linear");
   a(".disc", { transform: ["scale(1)", `scale(${Math.hypot(W, H) / r * .85})`] }, 620, 2480, "cubic-bezier(.6,0,.9,.4)").onfinish = () => { box.style.background = "#db0a0a"; lift(); };
+  // never keep anyone waiting, whatever happens to the animation
+  setTimeout(() => { if (!left) { left = true; finish(); } box.remove(); }, 5500);
   const skip = () => lift(true);
   box.addEventListener("pointerdown", skip); box.addEventListener("wheel", skip, { passive: true });
   addEventListener("keydown", skip, { once: true });
